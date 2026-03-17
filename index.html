@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma Boutique de Paiement</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <h1 class="text-center mb-5">Tech Shop - Test Paiement</h1>
+        
+        <div class="row justify-content-center">
+            {% for id, item in products.items() %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ item.name }}</h5>
+                        <p class="card-text text-success fs-4 fw-bold">{{ item.price }} FCFA</p>
+                        
+                        <form action="/checkout" method="post">
+                            <input type="hidden" name="product_id" value="{{ id }}">
+                            <button type="submit" class="btn btn-primary w-100">
+                                Acheter via Mobile Money
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
